@@ -1,0 +1,63 @@
+{
+  "disease_name": "Type 2 Diabetes (T2D-like Metabolic Syndrome)",
+  "subtypes": [
+    {
+      "name": "insulin_resistant",
+      "prevalence": 0.50,
+      "biomarker_profiles": {
+        "fasting_glucose": {"mean": 145, "std": 20},
+        "HbA1c": {"mean": 8.5, "std": 1.2},
+        "insulin_resistance_score": {"mean": 7.5, "std": 1.5}
+      }
+    },
+    {
+      "name": "insulin_deficient",
+      "prevalence": 0.30,
+      "biomarker_profiles": {
+        "fasting_glucose": {"mean": 170, "std": 25},
+        "HbA1c": {"mean": 9.2, "std": 1.5},
+        "insulin_resistance_score": {"mean": 4.0, "std": 1.0}
+      }
+    },
+    {
+      "name": "mixed",
+      "prevalence": 0.20,
+      "biomarker_profiles": {
+        "fasting_glucose": {"mean": 155, "std": 22},
+        "HbA1c": {"mean": 8.8, "std": 1.3}
+      }
+    }
+  ],
+  "baseline_features": [
+    "age",
+    "bmi",
+    "fasting_glucose",
+    "HbA1c",
+    "triglycerides",
+    "hdl_cholesterol",
+    "waist_circumference",
+    "insulin_resistance_score",
+    "systolic_bp",
+    "sex"
+  ],
+  "baseline_distributions": {
+    "age": {"type": "normal", "mean": 55, "std": 12},
+    "bmi": {"type": "normal", "mean": 31, "std": 5},
+    "fasting_glucose": {"type": "normal", "mean": 130, "std": 25},
+    "HbA1c": {"type": "normal", "mean": 7.8, "std": 1.5},
+    "triglycerides": {"type": "lognormal", "mu": 5.1, "sigma": 0.4},
+    "hdl_cholesterol": {"type": "normal", "mean": 42, "std": 10},
+    "waist_circumference": {"type": "normal", "mean": 102, "std": 12},
+    "insulin_resistance_score": {"type": "normal", "mean": 5.5, "std": 2.0},
+    "systolic_bp": {"type": "normal", "mean": 138, "std": 15},
+    "sex": {"type": "binary", "p": 0.48}
+  },
+  "feature_correlations": [
+    {"feature_a": "bmi", "feature_b": "waist_circumference", "pearson_r": 0.85},
+    {"feature_a": "bmi", "feature_b": "triglycerides", "pearson_r": 0.40},
+    {"feature_a": "fasting_glucose", "feature_b": "HbA1c", "pearson_r": 0.75},
+    {"feature_a": "bmi", "feature_b": "systolic_bp", "pearson_r": 0.35},
+    {"feature_a": "hdl_cholesterol", "feature_b": "triglycerides", "pearson_r": -0.45},
+    {"feature_a": "insulin_resistance_score", "feature_b": "fasting_glucose", "pearson_r": 0.60}
+  ]
+}

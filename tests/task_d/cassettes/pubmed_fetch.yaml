@@ -1,0 +1,75 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      User-Agent:
+      - longevity-evidence-client/1.0
+    method: GET
+    uri: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=31452104&retmode=json
+  response:
+    body:
+      string: '{"header":{"type":"esummary","version":"0.3"},"result":{"uids":["31452104"],"31452104":{"uid":"31452104","pubdate":"2019","epubdate":"","source":"Methods
+        Mol Biol","authors":[{"name":"Bitencourt-Ferreira G","authtype":"Author","clusterid":""},{"name":"de
+        Azevedo WF Jr","authtype":"Author","clusterid":""}],"lastauthor":"de Azevedo
+        WF Jr","title":"Molegro Virtual Docker for Docking.","sorttitle":"molegro
+        virtual docker for docking","volume":"2053","issue":"","pages":"149-167","lang":["eng"],"nlmuniqueid":"9214969","issn":"1064-3745","essn":"1940-6029","pubtype":["Journal
+        Article","Research Support, Non-U.S. Gov''t"],"recordstatus":"PubMed - indexed
+        for MEDLINE","pubstatus":"4","articleids":[{"idtype":"pubmed","idtypen":1,"value":"31452104"},{"idtype":"doi","idtypen":3,"value":"10.1007/978-1-4939-9752-7_10"}],"history":[{"pubstatus":"entrez","date":"2019/08/28
+        06:00"},{"pubstatus":"pubmed","date":"2019/08/28 06:00"},{"pubstatus":"medline","date":"2020/06/20
+        06:00"}],"references":[],"attributes":["Has Abstract"],"pmcrefcount":"","fulljournalname":"Methods
+        in molecular biology (Clifton, N.J.)","elocationid":"doi: 10.1007/978-1-4939-9752-7_10","doctype":"citation","srccontriblist":[],"booktitle":"","medium":"","edition":"","publisherlocation":"","publishername":"","srcdate":"","reportnumber":"","availablefromurl":"","locationlabel":"","doccontriblist":[],"docdate":"","bookname":"","chapter":"","sortpubdate":"2019/01/01
+        00:00","sortfirstauthor":"Bitencourt-Ferreira G","vernaculartitle":""}}}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - X-RateLimit-Limit,X-RateLimit-Remaining
+      Alt-Svc:
+      - clear
+      Cache-Control:
+      - private
+      Content-Encoding:
+      - gzip
+      Content-Security-Policy:
+      - upgrade-insecure-requests
+      Content-Type:
+      - application/json; charset=UTF-8
+      Date:
+      - Mon, 11 May 2026 15:35:25 GMT
+      Ncbi-Phid:
+      - 1D334CBAE37E13A500002BF5BD02A93A.1.1.m_1
+      Ncbi-Sid:
+      - 71E8ACE5D8E6D8F0_EF11SID
+      Referrer-Policy:
+      - origin-when-cross-origin
+      Server:
+      - Finatra
+      Set-Cookie:
+      - ncbi_sid=71E8ACE5D8E6D8F0_EF11SID; domain=.nih.gov; path=/; expires=Tue, 11
+        May 2027 15:35:25 GMT
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Via:
+      - 1.1 google
+      X-Ratelimit-Limit:
+      - '3'
+      X-Ratelimit-Remaining:
+      - '1'
+      X-Ua-Compatible:
+      - IE=Edge
+      X-Xss-Protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1

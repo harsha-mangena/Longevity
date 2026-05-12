@@ -1,0 +1,61 @@
+{
+  "disease_name": "Coronary Artery Disease (CAD-like Cardiovascular Disease)",
+  "subtypes": [
+    {
+      "name": "atherosclerotic",
+      "prevalence": 0.45,
+      "biomarker_profiles": {
+        "ldl_cholesterol": {"mean": 180, "std": 30},
+        "total_cholesterol": {"mean": 260, "std": 35}
+      }
+    },
+    {
+      "name": "inflammatory",
+      "prevalence": 0.25,
+      "biomarker_profiles": {
+        "crp_level": {"mu": 1.5, "sigma": 0.5},
+        "ldl_cholesterol": {"mean": 140, "std": 25}
+      }
+    },
+    {
+      "name": "metabolic_syndrome",
+      "prevalence": 0.30,
+      "biomarker_profiles": {
+        "bmi": {"mean": 33, "std": 5},
+        "hdl_cholesterol": {"mean": 35, "std": 7}
+      }
+    }
+  ],
+  "baseline_features": [
+    "age",
+    "ldl_cholesterol",
+    "hdl_cholesterol",
+    "total_cholesterol",
+    "systolic_bp",
+    "diastolic_bp",
+    "smoking_status",
+    "diabetes_status",
+    "bmi",
+    "crp_level"
+  ],
+  "baseline_distributions": {
+    "age": {"type": "normal", "mean": 62, "std": 10},
+    "ldl_cholesterol": {"type": "normal", "mean": 150, "std": 35},
+    "hdl_cholesterol": {"type": "normal", "mean": 45, "std": 12},
+    "total_cholesterol": {"type": "normal", "mean": 230, "std": 40},
+    "systolic_bp": {"type": "normal", "mean": 145, "std": 18},
+    "diastolic_bp": {"type": "normal", "mean": 88, "std": 10},
+    "smoking_status": {"type": "binary", "p": 0.30},
+    "diabetes_status": {"type": "binary", "p": 0.35},
+    "bmi": {"type": "normal", "mean": 29, "std": 5},
+    "crp_level": {"type": "lognormal", "mu": 0.7, "sigma": 0.5}
+  },
+  "feature_correlations": [
+    {"feature_a": "ldl_cholesterol", "feature_b": "total_cholesterol", "pearson_r": 0.80},
+    {"feature_a": "hdl_cholesterol", "feature_b": "total_cholesterol", "pearson_r": -0.25},
+    {"feature_a": "systolic_bp", "feature_b": "diastolic_bp", "pearson_r": 0.70},
+    {"feature_a": "bmi", "feature_b": "systolic_bp", "pearson_r": 0.35},
+    {"feature_a": "age", "feature_b": "systolic_bp", "pearson_r": 0.30},
+    {"feature_a": "hdl_cholesterol", "feature_b": "bmi", "pearson_r": -0.30}
+  ]
+}

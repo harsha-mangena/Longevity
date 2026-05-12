@@ -1,0 +1,200 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      User-Agent:
+      - longevity-evidence-client/1.0
+    method: GET
+    uri: https://clinicaltrials.gov/api/v2/studies/NCT00001372
+  response:
+    body:
+      string: '{"protocolSection":{"identificationModule":{"nctId":"NCT00001372","orgStudyIdInfo":{"id":"940066"},"secondaryIdInfos":[{"id":"94-AR-0066"}],"organization":{"fullName":"National
+        Institutes of Health Clinical Center (CC)","class":"NIH"},"briefTitle":"Study
+        of Systemic Lupus Erythematosus","officialTitle":"Studies of the Pathogenesis
+        and Natural History of Systemic Lupus Erythematosus (SLE)"},"statusModule":{"statusVerifiedDate":"2026-04-02","overallStatus":"RECRUITING","expandedAccessInfo":{"hasExpandedAccess":false},"startDateStruct":{"date":"1994-02-10","type":"ACTUAL"},"studyFirstSubmitDate":"1999-11-03","studyFirstSubmitQcDate":"1999-11-03","studyFirstPostDateStruct":{"date":"1999-11-04","type":"ESTIMATED"},"lastUpdateSubmitDate":"2026-04-30","lastUpdatePostDateStruct":{"date":"2026-05-01","type":"ACTUAL"}},"sponsorCollaboratorsModule":{"responsibleParty":{"type":"SPONSOR"},"leadSponsor":{"name":"National
+        Institute of Arthritis and Musculoskeletal and Skin Diseases (NIAMS)","class":"NIH"}},"oversightModule":{"isFdaRegulatedDrug":false,"isFdaRegulatedDevice":false},"descriptionModule":{"briefSummary":"This
+        protocol will evaluate patients with systemic lupus erythematosus (SLE) and
+        their relatives to learn more about how the disease develops and changes over
+        time. It will also study genetic factors that make a person susceptible to
+        SLE.\n\nPatients 3 years of age and older with known or suspected SLE and
+        their relatives may be eligible for this study. Patients will be evaluated
+        with a medical history and physical examination, blood and urine tests. Other
+        procedures may include:\n\n1. Electrocardiogram\n2. 24-hour urine collection\n3.
+        Imaging studies, such as chest and joint X-rays, magnetic resonance imaging
+        (MRI) scans, bone scans, and bone densitometry.\n4. Questionnaire about the
+        degree of disease activity, and survey of risk factors for disease complications.\n5.
+        Apheresis-Collection of plasma (fluid portion of blood) or blood cells for
+        analysis. Whole blood is collected through a needle in an arm vein. The blood
+        circulates through a machine that separates it into its components. The required
+        component (plasma or cells) is removed and the rest of the blood is returned
+        to the body through the same needle or through a second needle in the other
+        arm.\n6. Skin biopsy-Removal of a small skin sample for microscopic analysis.
+        An area of skin is numbed with an anesthetic and a small circular portion
+        (about 1/4 inch in diameter) is removed, using a sharp cookie cutter-type
+        instrument.\n7. Kidney, bone marrow or other organ biopsy-Removal of a small
+        sample of organ tissue. These biopsies are done only if they can provide information
+        useful in better understanding the disease or making treatment decisions.\n8.
+        Genetic studies-Collection of a blood sample for gene testing.\n\nPatients
+        will be followed at least once a year with a brief history and physical examination
+        and routine blood and urine tests. Some patients may be seen more often. Treatment
+        recommendations will be offered to patients'' physicians, and patients who
+        are eligible for other research treatment studies will be invited to enroll.\n\nParticipating
+        relatives of patients will fill out a brief medical history questionnaire
+        and provide a DNA sample (either a blood sample or tissue swab from the inside
+        of the cheek) for genetic testing....","detailedDescription":"This research
+        protocol will evaluate subjects with systemic lupus erythematosus (SLE) and
+        their relatives to study the pathogenesis and natural history of the disease
+        and the mechanisms leading to enhanced organ damage. Patients will be evaluated
+        by a history and physical examination and routine laboratory studies will
+        be obtained as needed to assess disease activity or complications of the disease
+        and to monitor for drug-related toxicities. Blood, skin or urine specimens
+        may be requested for research purposes, including genetic studies. In addition,
+        a subset of these patients will undergo several tests to understand the pathogenic
+        changes affecting their blood vessels. Patients who are eligible for other
+        research protocols will be offered the opportunity to participate in these
+        studies by signed informed consent. Any medical care recommended or provided
+        to the patient will be consistent with routine standards of practice and provided
+        in consultation with the patient s referring physician. Blood and urine samples
+        and cardiovascular testing will also be collected or applied to from healthy
+        volunteers for research purposes and to support the identification and validation
+        of new biomarker candidates."},"conditionsModule":{"conditions":["Systemic
+        Lupus Erythematosus"],"keywords":["Longitudinal Study","Natural History","Lupus
+        Nephritis","Lupus","Systemic Lupus","SLE"]},"designModule":{"studyType":"OBSERVATIONAL","designInfo":{"observationalModel":"COHORT","timePerspective":"PROSPECTIVE"},"enrollmentInfo":{"count":2000,"type":"ESTIMATED"}},"armsInterventionsModule":{"armGroups":[{"label":"1","description":"Longitudinal
+        cohort study with affected SLE patients"},{"label":"2","description":"Patient
+        relatives"},{"label":"3","description":"Unrelated healthy volunteers"}]},"outcomesModule":{"primaryOutcomes":[{"measure":"Natural
+        History of SLE","description":"Natural History of SLE","timeFrame":"12/31/2050"}]},"eligibilityModule":{"eligibilityCriteria":"*
+        INCLUSION CRITERIA:\n\nPatients with known or suspected SLE will be evaluated
+        in either the outpatient or inpatient research ward of the Clinical Center
+        as indicated. Patients will not be selected based on age, race or gender.
+        However, due to the nature of the disease, the patient population will not
+        be expected to be evenly distributed, since SLE is predominantly a disease
+        of young females, with increased prevalence in select racial groups, particularly
+        African Americans and Hispanics. First and second-degree relatives of the
+        patient may be recruited in the study for genetic analysis. We will ask for
+        the patient s permission to contact his/her relatives.\n\n* SLE or suspected
+        SLE established by ACR/EULAR or ACR criteria\n* Ability to give informed consent\n*
+        Adult and minor relatives (first and second degree) of individuals Included
+        in IV-G (only for genetic studies)\n* Ability of the patient or minor relative
+        s parents to give informed consent\n* Affected individuals age \\>= 3 years
+        with no upper age limit\n* Healthy Volunteers (non-related) age \\>=18 with
+        no upper age limit\n* Healthy Volunteers (first- and second-degree relatives)
+        age \\>=3 with no upper age limit\n* Vascular studies adults only age \\>=18
+        with no upper age limit\n\nEXCLUSION CRITERIA:\n\n* Concomitant medical problems
+        which would confound the interpretation of studies gathered by this protocol.
+        Included in this is the presence of HIV in the blood, active malignancies,
+        or other significant medical conditions that may interferes with interpretation
+        of some lupus studies.\n* Concomitant medical, surgical or other conditions
+        for which inadequate facilities are available to support their care at NIH\n*
+        Inability or unwillingness to comply with follow up requirements (e.g. distance,
+        social, physical limitations)\n* Any comorbidity of medical or psychological/psychiatric
+        condition or treatment after reviewing of patients previous or outside medical
+        records, that in the opinion of the Principal Investigator, would exclude
+        the subjects from the research studies (e.g. Patient requiring urgent and/or
+        acute medical care, surgical or other procedures)\n* Unwilling to participate
+        in research studies or to provide research samples or data\n* Any concomitant
+        medical problems or are taking medications which would confound the interpretation
+        of studies they are considered for\n\nEXCLUSION CRITERIA FOR VASCULAR STUDIES
+        ONLY, FOR SLE AND HEALTHY CONTROLS:\n\n* Subjects with a contraindication
+        to MRI scanning will not receive the optional Cardiovascular MRI. These contraindications
+        include subjects with the following devices:\n\n  * Central nervous system
+        aneurysm clips unless it is labeled safe or conditional for MRI\n  * Implanted
+        neural stimulator (e.g.TENS-Unit) unless it is labeled safe or conditional
+        for MRI\n  * Implanted cardiac pacemaker or defibrillator unless it is labeled
+        safe or conditional for MRI\n  * Cochlear or any type of ear implant unless
+        it is labeled safe or conditional for MRI\n  * Ocular foreign body (e.g. metal
+        shavings)\n  * Implanted Insulin pump or drug infusion device unless it is
+        labeled safe or conditional for MRI\n  * Metal shrapnel or bullet unless cleared
+        by plain x-ray as safe for MRI\n* Subjects with renal excretory dysfunction,
+        estimated glomerular filtration rate \\< 60 mL/min/1.73m\\^2 using the CKD-EPI
+        equation or equivalent (using the CRIS-calculated eGFR to define the threshold)
+        and a serum creatinine measured within 2 weeks without intercurrent change
+        in medical condition or medications. Subjects meeting this exclusion criterion
+        may still be included in the study but will not be exposed to the cardiac
+        CT angiography, or gadolinium-based contrast agents.\n* Pregnant or lactating
+        women will be excluded from vascular studies.\n* Any clinical instability
+        precluding subject from getting MRI as determined by the enrolling clinician.\n*
+        Healthy controls with known history of coronary artery disease, peripheral
+        vascular disease or atherosclerosis.\n* Individuals younger than 18 years
+        old will be excluded given the radiation exposure as well as the lack of proper
+        validation for the proposed vascular function studies.","healthyVolunteers":true,"sex":"ALL","minimumAge":"3
+        Years","maximumAge":"120 Years","stdAges":["CHILD","ADULT","OLDER_ADULT"],"studyPopulation":"subjects
+        with systemic lupus erythematosus (SLE) and their relatives","samplingMethod":"NON_PROBABILITY_SAMPLE"},"contactsLocationsModule":{"centralContacts":[{"name":"Sarfaraz
+        A Hasni, M.D.","role":"CONTACT","phone":"(301) 451-1599","email":"hasnisa@mail.nih.gov"}],"overallOfficials":[{"name":"Sarfaraz
+        A Hasni, M.D.","affiliation":"National Institute of Arthritis and Musculoskeletal
+        and Skin Diseases (NIAMS)","role":"PRINCIPAL_INVESTIGATOR"}],"locations":[{"facility":"National
+        Institutes of Health Clinical Center","status":"RECRUITING","city":"Bethesda","state":"Maryland","zip":"20892","country":"United
+        States","contacts":[{"name":"For more information at the NIH Clinical Center
+        contact Office of Patient Recruitment (OPR)","role":"CONTACT","phone":"800-411-1222","phoneExt":"TTY
+        dial 711","email":"ccopr@nih.gov"}],"geoPoint":{"lat":38.98067,"lon":-77.10026}}]},"referencesModule":{"references":[{"pmid":"35289316","type":"DERIVED","citation":"Lee
+        Y, Wessel AW, Xu J, Reinke JG, Lee E, Kim SM, Hsu AP, Zilberman-Rudenko J,
+        Cao S, Enos C, Brooks SR, Deng Z, Lin B, de Jesus AA, Hupalo DN, Piotto DG,
+        Terreri MT, Dimitriades VR, Dalgard CL, Holland SM, Goldbach-Mansky R, Siegel
+        RM, Hanson EP. Genetically programmed alternative splicing of NEMO mediates
+        an autoinflammatory disease phenotype. J Clin Invest. 2022 Mar 15;132(6):e128808.
+        doi: 10.1172/JCI128808."},{"pmid":"35025762","type":"DERIVED","citation":"Wu
+        J, Singh K, Lin A, Meadows AM, Wu K, Shing V, Bley M, Hassanzadeh S, Huffstutler
+        RD, Schmidt MS, Blanco LP, Tian R, Brenner C, Pirooznia M, Kaplan MJ, Sack
+        MN. Boosting NAD+ blunts TLR4-induced type I IFN in control and systemic lupus
+        erythematosus monocytes. J Clin Invest. 2022 Mar 1;132(5):e139828. doi: 10.1172/JCI139828."},{"pmid":"29669944","type":"DERIVED","citation":"Carlucci
+        PM, Purmalek MM, Dey AK, Temesgen-Oyelakin Y, Sakhardande S, Joshi AA, Lerman
+        JB, Fike A, Davis M, Chung JH, Playford MP, Naqi M, Mistry P, Gutierrez-Cruz
+        G, Dell''Orso S, Naz F, Salahuddin T, Natarajan B, Manna Z, Tsai WL, Gupta
+        S, Grayson P, Teague H, Chen MY, Sun HW, Hasni S, Mehta NN, Kaplan MJ. Neutrophil
+        subsets and their gene signature associate with vascular inflammation and
+        coronary atherosclerosis in lupus. JCI Insight. 2018 Apr 19;3(8):e99276. doi:
+        10.1172/jci.insight.99276. eCollection 2018 Apr 19."},{"pmid":"25334031","type":"DERIVED","citation":"Pfiffner
+        PB, Oh J, Miller TA, Mandl KD. ClinicalTrials.gov as a data source for semi-automated
+        point-of-care trial eligibility screening. PLoS One. 2014 Oct 21;9(10):e111055.
+        doi: 10.1371/journal.pone.0111055. eCollection 2014."}],"seeAlsoLinks":[{"label":"NIH
+        Clinical Center Detailed Web Page","url":"https://clinicalstudies.info.nih.gov/cgi/detail.cgi?A_1994-AR-0066.html"}]},"ipdSharingStatementModule":{"ipdSharing":"NO","description":"We
+        plan to share aggregate data for analysis. Any IPD shared will be deidentified
+        and coded."}},"derivedSection":{"miscInfoModule":{"versionHolder":"2026-05-08","removedCountries":["Pakistan"]},"conditionBrowseModule":{"meshes":[{"id":"D008180","term":"Lupus
+        Erythematosus, Systemic"},{"id":"D008181","term":"Lupus Nephritis"}],"ancestors":[{"id":"D003240","term":"Connective
+        Tissue Diseases"},{"id":"D017437","term":"Skin and Connective Tissue Diseases"},{"id":"D001327","term":"Autoimmune
+        Diseases"},{"id":"D007154","term":"Immune System Diseases"},{"id":"D005921","term":"Glomerulonephritis"},{"id":"D009393","term":"Nephritis"},{"id":"D007674","term":"Kidney
+        Diseases"},{"id":"D014570","term":"Urologic Diseases"},{"id":"D052776","term":"Female
+        Urogenital Diseases"},{"id":"D005261","term":"Female Urogenital Diseases and
+        Pregnancy Complications"},{"id":"D000091642","term":"Urogenital Diseases"},{"id":"D052801","term":"Male
+        Urogenital Diseases"}]}},"hasResults":false}
+
+        '
+    headers:
+      Alt-Svc:
+      - clear
+      Date:
+      - Mon, 11 May 2026 15:35:26 GMT
+      Server:
+      - istio-envoy
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Via:
+      - 1.1 google
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-UA-Compatible:
+      - IE=Edge
+      X-XSS-Protection:
+      - 1; mode=block
+      content-encoding:
+      - gzip
+      content-type:
+      - application/json
+      etag:
+      - '"1/0.34.1/mowopiiw"'
+      set-cookie:
+      - ncbi_sid=CF3EC5544B8ADC59_52C9SID; Max-Age=31536000; Domain=clinicaltrials.gov;
+        Path=/; $x-enc=URI_ENCODING
+      x-envoy-upstream-service-time:
+      - '7'
+    status:
+      code: 200
+      message: OK
+version: 1

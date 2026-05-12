@@ -1,0 +1,123 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      User-Agent:
+      - longevity-evidence-client/1.0
+    method: GET
+    uri: https://api.fda.gov/drug/event.json?search=safetyreportid%3A10003395&limit=1
+  response:
+    body:
+      string: "{\n  \"meta\": {\n    \"disclaimer\": \"Do not rely on openFDA to make
+        decisions regarding medical care. While we make every effort to ensure that
+        data is accurate, you should assume all results are unvalidated. We may limit
+        or otherwise restrict your access to the API in line with our Terms of Service.\",\n
+        \   \"terms\": \"https://open.fda.gov/terms/\",\n    \"license\": \"https://open.fda.gov/license/\",\n
+        \   \"last_updated\": \"2026-04-28\",\n    \"results\": {\n      \"skip\":
+        0,\n      \"limit\": 1,\n      \"total\": 1\n    }\n  },\n  \"results\": [\n
+        \   {\n      \"safetyreportversion\": \"1\",\n      \"safetyreportid\": \"10003395\",\n
+        \     \"primarysourcecountry\": \"US\",\n      \"occurcountry\": \"US\",\n
+        \     \"transmissiondateformat\": \"102\",\n      \"transmissiondate\": \"20141002\",\n
+        \     \"reporttype\": \"1\",\n      \"serious\": \"2\",\n      \"receivedateformat\":
+        \"102\",\n      \"receivedate\": \"20140312\",\n      \"receiptdateformat\":
+        \"102\",\n      \"receiptdate\": \"20140312\",\n      \"fulfillexpeditecriteria\":
+        \"2\",\n      \"companynumb\": \"US-ABBVIE-13P-163-1056869-00\",\n      \"duplicate\":
+        \"1\",\n      \"reportduplicate\": {\n        \"duplicatesource\": \"ABBVIE\",\n
+        \       \"duplicatenumb\": \"US-ABBVIE-13P-163-1056869-00\"\n      },\n      \"primarysource\":
+        {\n        \"reportercountry\": \"US\",\n        \"qualification\": \"3\"\n
+        \     },\n      \"sender\": {\n        \"sendertype\": \"2\",\n        \"senderorganization\":
+        \"FDA-Public Use\"\n      },\n      \"receiver\": {\n        \"receivertype\":
+        \"6\",\n        \"receiverorganization\": \"FDA\"\n      },\n      \"patient\":
+        {\n        \"patientsex\": \"1\",\n        \"reaction\": [\n          {\n
+        \           \"reactionmeddraversionpt\": \"17.0\",\n            \"reactionmeddrapt\":
+        \"Tremor\",\n            \"reactionoutcome\": \"3\"\n          },\n          {\n
+        \           \"reactionmeddraversionpt\": \"17.0\",\n            \"reactionmeddrapt\":
+        \"Dry mouth\",\n            \"reactionoutcome\": \"3\"\n          }\n        ],\n
+        \       \"drug\": [\n          {\n            \"drugcharacterization\": \"1\",\n
+        \           \"medicinalproduct\": \"DEPAKOTE\",\n            \"drugbatchnumb\":
+        \"UNKNOWN\",\n            \"drugauthorizationnumb\": \"018723\",\n            \"drugdosageform\":
+        \"TABLET\",\n            \"drugindication\": \"BIPOLAR DISORDER\",\n            \"drugstartdateformat\":
+        \"602\",\n            \"drugstartdate\": \"1998\",\n            \"actiondrug\":
+        \"5\",\n            \"openfda\": {\n              \"application_number\":
+        [\n                \"NDA021168\",\n                \"NDA018723\",\n                \"NDA019680\"\n
+        \             ],\n              \"brand_name\": [\n                \"DEPAKOTE
+        ER\",\n                \"DEPAKOTE\",\n                \"DEPAKOTE SPRINKLES\"\n
+        \             ],\n              \"generic_name\": [\n                \"DIVALPROEX
+        SODIUM\"\n              ],\n              \"manufacturer_name\": [\n                \"AbbVie
+        Inc.\"\n              ],\n              \"product_ndc\": [\n                \"0074-7401\",\n
+        \               \"0074-3826\",\n                \"0074-7126\",\n                \"0074-7402\",\n
+        \               \"0074-7325\",\n                \"0074-6212\",\n                \"0074-6214\",\n
+        \               \"0074-6215\",\n                \"0074-7327\",\n                \"0074-7326\",\n
+        \               \"0074-6114\"\n              ],\n              \"product_type\":
+        [\n                \"HUMAN PRESCRIPTION DRUG\"\n              ],\n              \"route\":
+        [\n                \"ORAL\"\n              ],\n              \"substance_name\":
+        [\n                \"DIVALPROEX SODIUM\"\n              ],\n              \"rxcui\":
+        [\n                \"1099563\",\n                \"1099565\",\n                \"1099569\",\n
+        \               \"1099571\",\n                \"1099625\",\n                \"1099626\",\n
+        \               \"1099678\",\n                \"1099679\",\n                \"1099870\",\n
+        \               \"1099871\",\n                \"1099596\",\n                \"1099598\"\n
+        \             ],\n              \"spl_id\": [\n                \"0ee65b66-ead3-44ef-911f-14965b067903\",\n
+        \               \"7cc3a0b3-93f8-4825-88e1-bf6ddb0db23d\",\n                \"d038b7e9-b014-4771-93be-90aeeaece03d\"\n
+        \             ],\n              \"spl_set_id\": [\n                \"0dc024ce-efc8-4690-7cb5-639c728fccac\",\n
+        \               \"08a65cf4-7749-4ceb-6895-8f4805e2b01f\",\n                \"4619aff4-0f80-444f-858d-42e4137aa809\"\n
+        \             ],\n              \"package_ndc\": [\n                \"0074-3826-13\",\n
+        \               \"0074-3826-11\",\n                \"0074-7401-13\",\n                \"0074-7126-13\",\n
+        \               \"0074-7126-53\",\n                \"0074-7126-11\",\n                \"0074-7126-72\",\n
+        \               \"0074-7402-13\",\n                \"0074-6212-13\",\n                \"0074-6214-13\",\n
+        \               \"0074-6214-53\",\n                \"0074-6215-13\",\n                \"0074-6215-53\",\n
+        \               \"0074-7325-13\",\n                \"0074-7327-13\",\n                \"0074-7326-13\",\n
+        \               \"0074-6114-13\",\n                \"0074-6114-11\"\n              ],\n
+        \             \"unii\": [\n                \"644VL95AO6\"\n              ]\n
+        \           }\n          }\n        ]\n      }\n    }\n  ]\n}"
+    headers:
+      Access-Control-Allow-Credentials:
+      - 'true'
+      Access-Control-Allow-Origin:
+      - '*'
+      Age:
+      - '1'
+      Cache-Control:
+      - no-cache, no-store, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Encoding:
+      - gzip
+      Content-Security-Policy:
+      - default-src 'none'
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Mon, 11 May 2026 15:35:28 GMT
+      Etag:
+      - W/"12fc-DJiMU9KWrwDUH2VVSIhwT8yNHbI"
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Accept-Encoding
+      - Accept-Encoding
+      Via:
+      - https/1.1 api-umbrella (ApacheTrafficServer [cMsSf ])
+      X-Api-Umbrella-Request-Id:
+      - cu2umt3ss5rgc5gn8o20
+      X-Cache:
+      - MISS
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - deny
+      X-Vcap-Request-Id:
+      - 49c0845b-e198-41da-4179-b04fccd8eac6
+      X-Xss-Protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1

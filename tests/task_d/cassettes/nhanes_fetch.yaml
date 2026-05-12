@@ -1,0 +1,61 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      User-Agent:
+      - longevity-evidence-client/1.0
+    method: GET
+    uri: https://data.cdc.gov/resource/6rvp-rahv.json?%24limit=1&%24where=%3Aid%3D%27row-nreh_3kih_az5z%27
+  response:
+    body:
+      string: '[{"topic":"High cholesterol, total, measured","taxonomy":"Cardiovascular
+        diseases","taxonomy_id":"60","classification":"Total","classification_id":"0","group":"Total","group_id":"0","group_order":"0","subgroup":"20
+        years and older","subgroup_id":"1","subgroup_order":"1","estimate_type":"Percent
+        of population, crude","estimate_type_id":"0","time_period":"1999-2000","time_period_id":"1","estimate":"17.7","standard_error":"1","estimate_lci":"15.6","estimate_uci":"20","footnote_id_list":"FN_NHANESCHRONIC02,FN_NHANESCHRONIC04,NT_NHANES00,SC_NHANES03,SC_NHANES04"}]
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Connection:
+      - keep-alive
+      Content-Encoding:
+      - gzip
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Mon, 11 May 2026 15:54:25 GMT
+      ETag:
+      - '"aW5kaWEuMTE3MzQ0XzFfMzA3NmEzVHhTYkpQdzM2OEh3d0dHWnUtZkVnU3c---gzioOdFvYDQTwxusJGZL-tk4IYvd_ZA--gzip--gzip"'
+      Last-Modified:
+      - Thu, 21 Aug 2025 16:30:26 GMT
+      Server:
+      - nginx
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Accept-Encoding
+      X-SODA2-Data-Out-Of-Date:
+      - 'false'
+      X-SODA2-Fields:
+      - '["topic","subtopic","subtopic_id","taxonomy","taxonomy_id","classification","classification_id","group","group_id","group_order","subgroup","subgroup_id","subgroup_order","nesting_label","nesting_label_id","estimate_type","estimate_type_id","time_period","time_period_id","estimate","standard_error","estimate_lci","estimate_uci","flag","footnote_id_list"]'
+      X-SODA2-Secondary-Last-Modified:
+      - Thu, 21 Aug 2025 16:30:26 GMT
+      X-SODA2-Truth-Last-Modified:
+      - Thu, 21 Aug 2025 16:30:26 GMT
+      X-SODA2-Types:
+      - '["text","text","text","text","number","text","number","text","number","number","text","number","number","text","number","text","number","text","number","number","number","number","number","text","text"]'
+      X-Socrata-Region:
+      - aws-us-east-1-fedramp-prod
+      X-Socrata-RequestId:
+      - e5ba34634382e1a7a4c3b8fc7acf3787
+    status:
+      code: 200
+      message: OK
+version: 1

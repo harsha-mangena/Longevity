@@ -1,0 +1,61 @@
+{
+  "disease_name": "Alzheimer's-like Neurodegenerative Disease",
+  "subtypes": [
+    {
+      "name": "amyloid_predominant",
+      "prevalence": 0.45,
+      "biomarker_profiles": {
+        "amyloid_pet_suvr": {"mean": 1.8, "std": 0.3},
+        "tau_pet_suvr": {"mean": 1.2, "std": 0.2}
+      }
+    },
+    {
+      "name": "tau_predominant",
+      "prevalence": 0.30,
+      "biomarker_profiles": {
+        "amyloid_pet_suvr": {"mean": 1.3, "std": 0.2},
+        "tau_pet_suvr": {"mean": 2.0, "std": 0.4}
+      }
+    },
+    {
+      "name": "mixed_pathology",
+      "prevalence": 0.25,
+      "biomarker_profiles": {
+        "amyloid_pet_suvr": {"mean": 1.6, "std": 0.25},
+        "tau_pet_suvr": {"mean": 1.7, "std": 0.35}
+      }
+    }
+  ],
+  "baseline_features": [
+    "age",
+    "mmse_score",
+    "amyloid_pet_suvr",
+    "tau_pet_suvr",
+    "hippocampal_volume",
+    "education_years",
+    "apoe4_carrier",
+    "sex",
+    "crp_level",
+    "gait_speed"
+  ],
+  "baseline_distributions": {
+    "age": {"type": "normal", "mean": 72, "std": 8},
+    "mmse_score": {"type": "normal", "mean": 22, "std": 5},
+    "amyloid_pet_suvr": {"type": "normal", "mean": 1.5, "std": 0.3},
+    "tau_pet_suvr": {"type": "normal", "mean": 1.4, "std": 0.35},
+    "hippocampal_volume": {"type": "normal", "mean": 3200, "std": 500},
+    "education_years": {"type": "normal", "mean": 14, "std": 3},
+    "apoe4_carrier": {"type": "binary", "p": 0.40},
+    "sex": {"type": "binary", "p": 0.55},
+    "crp_level": {"type": "lognormal", "mu": 0.5, "sigma": 0.6},
+    "gait_speed": {"type": "normal", "mean": 0.85, "std": 0.2}
+  },
+  "feature_correlations": [
+    {"feature_a": "age", "feature_b": "mmse_score", "pearson_r": -0.40},
+    {"feature_a": "amyloid_pet_suvr", "feature_b": "tau_pet_suvr", "pearson_r": 0.55},
+    {"feature_a": "mmse_score", "feature_b": "hippocampal_volume", "pearson_r": 0.50},
+    {"feature_a": "age", "feature_b": "hippocampal_volume", "pearson_r": -0.35},
+    {"feature_a": "gait_speed", "feature_b": "age", "pearson_r": -0.30},
+    {"feature_a": "mmse_score", "feature_b": "gait_speed", "pearson_r": 0.25}
+  ]
+}

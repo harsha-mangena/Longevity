@@ -1,0 +1,67 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate, zstd
+      Connection:
+      - keep-alive
+      User-Agent:
+      - longevity-evidence-client/1.0
+    method: GET
+    uri: https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=aging&retmode=json&retmax=20
+  response:
+    body:
+      string: '{"header":{"type":"esearch","version":"0.3"},"esearchresult":{"count":"740290","retmax":"20","retstart":"0","idlist":["42109173","42109160","42109042","42109020","42108948","42108906","42108879","42108877","42108834","42108813","42108769","42108754","42108737","42108726","42108699","42108695","42108682","42108656","42108576","42108568"],"translationset":[{"from":"aging","to":"\"aging\"[MeSH
+        Terms] OR \"aging\"[All Fields] OR \"ageing\"[All Fields]"}],"querytranslation":"\"aging\"[MeSH
+        Terms] OR \"aging\"[All Fields] OR \"ageing\"[All Fields]"}}
+
+        '
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - X-RateLimit-Limit,X-RateLimit-Remaining
+      Alt-Svc:
+      - clear
+      Cache-Control:
+      - private
+      Content-Encoding:
+      - gzip
+      Content-Security-Policy:
+      - upgrade-insecure-requests
+      Content-Type:
+      - application/json; charset=UTF-8
+      Date:
+      - Mon, 11 May 2026 15:35:24 GMT
+      Ncbi-Phid:
+      - 1D334CBAE37E13A5000046F5BC22FF8C.1.1.m_1
+      Ncbi-Sid:
+      - 4F3F1F948A627869_87E5SID
+      Referrer-Policy:
+      - origin-when-cross-origin
+      Server:
+      - Finatra
+      Set-Cookie:
+      - ncbi_sid=4F3F1F948A627869_87E5SID; domain=.nih.gov; path=/; expires=Tue, 11
+        May 2027 15:35:25 GMT
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Transfer-Encoding:
+      - chunked
+      Via:
+      - 1.1 google
+      X-Ratelimit-Limit:
+      - '3'
+      X-Ratelimit-Remaining:
+      - '2'
+      X-Ua-Compatible:
+      - IE=Edge
+      X-Xss-Protection:
+      - 1; mode=block
+    status:
+      code: 200
+      message: OK
+version: 1

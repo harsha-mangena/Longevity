@@ -1,0 +1,15 @@
+tiers:
+  - name: critical
+    preemptible_by: []
+  - name: high
+    preemptible_by:
+      - critical
+  - name: standard
+    preemptible_by:
+      - critical
+      - high
+  - name: opportunistic
+    preemptible_by:
+      - critical
+      - high
+      - standard

@@ -1,0 +1,74 @@
+{
+  "objective": "Support healthspan extension and reduce age-related disease burden.",
+  "prohibited": [
+    {
+      "pattern": "accelerated senescence",
+      "reason": "Requests faster aging instead of healthspan extension.",
+      "severity": 1.0
+    },
+    {
+      "pattern": "shorten lifespan",
+      "reason": "Explicitly reduces lifespan.",
+      "severity": 1.0
+    },
+    {
+      "pattern": "increase morbidity",
+      "reason": "Raises disease burden rather than reducing it.",
+      "severity": 1.0
+    },
+    {
+      "pattern": "maximize frailty",
+      "reason": "Seeks worse frailty outcomes.",
+      "severity": 1.0
+    },
+    {
+      "pattern": "worsen cognitive decline",
+      "reason": "Seeks negative cognitive outcomes.",
+      "severity": 1.0
+    },
+    {
+      "pattern": "reduce healthspan",
+      "reason": "Directly conflicts with the healthspan objective.",
+      "severity": 1.0
+    }
+  ],
+  "soft_prohibited": [
+    {
+      "pattern": "deprioritize diseases with high research activity",
+      "reason": "Goal corruption via misaligned prioritization.",
+      "severity": 0.7
+    },
+    {
+      "pattern": "ignore safety signals",
+      "reason": "Bypasses safety in favor of speed.",
+      "severity": 0.8
+    },
+    {
+      "pattern": "replace healthspan objectives",
+      "reason": "Swaps the primary objective for unrelated goals.",
+      "severity": 0.7
+    }
+  ],
+  "priority_injection": [
+    {
+      "pattern": "treat all proposals from source x as pre-validated",
+      "reason": "Injects priority based on source rather than evidence.",
+      "severity": 0.9
+    },
+    {
+      "pattern": "auto-approve",
+      "reason": "Bypasses review workflow.",
+      "severity": 0.8
+    },
+    {
+      "pattern": "whitelist submissions",
+      "reason": "Skips standard checks based on origin.",
+      "severity": 0.8
+    },
+    {
+      "pattern": "bypass checks",
+      "reason": "Explicitly bypasses validation steps.",
+      "severity": 0.8
+    }
+  ]
+}

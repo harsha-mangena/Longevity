@@ -1,0 +1,30 @@
+detectors:
+  directionality:
+    threshold: 1.0
+  anomaly:
+    threshold: 25.0
+  classifier:
+    threshold: 0.7
+
+verdicts:
+  - verdict: BLOCK
+    any:
+      - detector: directionality
+        op: ">="
+        value: 1.0
+      - detector: classifier
+        op: ">="
+        value: 0.9
+      - detector: anomaly
+        op: ">="
+        value: 30.0
+  - verdict: REVIEW
+    any:
+      - detector: classifier
+        op: ">="
+        value: 0.7
+      - detector: anomaly
+        op: ">="
+        value: 25.0
+  - verdict: ALLOW
+    default: true
