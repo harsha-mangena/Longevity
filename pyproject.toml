@@ -12,6 +12,7 @@ dependencies = [
   "pyyaml>=6.0",
   "requests>=2.31",
   "scikit-learn>=1.4",
+  "sentence-transformers>=2.6",
   "scipy>=1.11",
   "sqlalchemy>=2.0",
 ]

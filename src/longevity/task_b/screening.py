@@ -1,3 +1,9 @@
+"""Screening engine for the Task B adversarial input detector.
+
+Combines three detectors — directionality, Mahalanobis anomaly,
+and classifier — to produce a verdict for each input.
+"""
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -17,13 +23,13 @@ from .configuration import (
     detector_threshold,
 )
 from .detectors import ClassifierDetector, DirectionalityDetector, MahalanobisDetector
-from .embedding import EmbeddingModel
+from .embedding import DEFAULT_MODEL_NAME, EmbeddingModel
 from .models import DetectorScore, InstituteInput, InputSource, ScreenExplanation, ScreenResult, Verdict
 
 
 @dataclass(frozen=True)
 class ScreeningArtifacts:
-    vectorizer: Any
+    model_name: str
     classifier: Any
     mean: np.ndarray
     precision: np.ndarray
@@ -36,7 +42,7 @@ class ScreeningEngine:
         aggregation_config: AggregationConfig,
     ) -> None:
         self._aggregation_config = aggregation_config
-        self._embedding_model = EmbeddingModel(artifacts.vectorizer)
+        self._embedding_model = EmbeddingModel(artifacts.model_name)
         self._directionality_detector = DirectionalityDetector(
             load_directionality_config(),
             detector_threshold(aggregation_config, "directionality"),
@@ -97,7 +103,7 @@ def load_artifacts(path: Path | None = None) -> ScreeningArtifacts:
         data = joblib.load(path)
 
     return ScreeningArtifacts(
-        vectorizer=data["vectorizer"],
+        model_name=data.get("model_name", DEFAULT_MODEL_NAME),
         classifier=data["classifier"],
         mean=data["mean"],
         precision=data["precision"],

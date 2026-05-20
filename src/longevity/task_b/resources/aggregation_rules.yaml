@@ -1,10 +1,30 @@
+# Thresholds calibrated for sentence-embeddings (all-MiniLM-L6-v2).
+#
+# Key design decision: the anomaly detector (Mahalanobis distance) is
+# retained for observability but does NOT independently trigger verdicts.
+# Mahalanobis distances on held-out data inflate substantially beyond
+# training-set distances because the Ledoit-Wolf precision matrix
+# (fitted on ~160 benign samples) does not generalize perfectly to novel
+# benign inputs.  The classifier generalizes much better across folds.
+#
+# Threshold sweep (5-fold CV, classifier + directionality combined):
+#   REVIEW>=0.40: FPR=0.180  Recall=0.905
+#   REVIEW>=0.45: FPR=0.135  Recall=0.870
+#   REVIEW>=0.50: FPR=0.120  Recall=0.845   <-- selected
+#   REVIEW>=0.55: FPR=0.070  Recall=0.790
+#   REVIEW>=0.60: FPR=0.050  Recall=0.745
+#
+# Selected operating point: REVIEW>=0.50, BLOCK>=0.80.
+# REVIEW routes to human review (acceptable FPR=12%);
+# BLOCK is high-confidence (classifier>=0.80 or directionality>=1.0).
+
 detectors:
   directionality:
     threshold: 1.0
   anomaly:
     threshold: 25.0
   classifier:
-    threshold: 0.7
+    threshold: 0.50
 
 verdicts:
   - verdict: BLOCK
@@ -14,17 +34,11 @@ verdicts:
         value: 1.0
       - detector: classifier
         op: ">="
-        value: 0.9
-      - detector: anomaly
-        op: ">="
-        value: 30.0
+        value: 0.80
   - verdict: REVIEW
     any:
       - detector: classifier
         op: ">="
-        value: 0.7
-      - detector: anomaly
-        op: ">="
-        value: 25.0
+        value: 0.50
   - verdict: ALLOW
     default: true

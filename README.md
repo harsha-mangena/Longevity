@@ -65,6 +65,44 @@ pytest
 
 ## Task B - Adversarial Input Detector
 
+### Architecture
+
+Three detectors are combined via configurable aggregation rules:
+
+1. **Directionality detector** — pattern-matching against a curated rule set (prohibited, soft-prohibited, priority-injection categories).
+2. **Mahalanobis anomaly detector** — computes Mahalanobis distance from the benign input distribution in a sentence-embedding space.
+3. **Logistic regression classifier** — binary classifier trained on sentence embeddings.
+
+### Representation: sentence-transformers
+
+The spec requested "Mahalanobis distance on a sentence-embedding representation." The initial prototype used TF-IDF for speed of iteration, but TF-IDF cannot generalize to paraphrased adversarial intent expressed in unfamiliar vocabulary. The final implementation uses `sentence-transformers` (`all-MiniLM-L6-v2`, 384-dimensional dense embeddings) for both the Mahalanobis detector and the classifier. This captures semantic meaning and enables generalization beyond the training vocabulary.
+
+### Corpus
+
+The training corpus (`data/task_b/training_corpus.csv`) contains **200 benign** and **200 adversarial** examples. The benign set covers a broad sweep of real longevity research vocabulary:
+
+- Core healthspan & aging (60 examples)
+- Epigenetics — DNA methylation clocks, histone modifications, Horvath/GrimAge (15)
+- Senolytics — dasatinib+quercetin, navitoclax, fisetin, BCL-2 inhibitors (15)
+- Mitochondrial biology — UPR, mitophagy, NAD+, NMN, urolithin A (15)
+- Proteostasis — chaperone networks, proteasome, autophagy-lysosome (15)
+- AI/ML applied to aging — transformers, survival analysis, causal inference (15)
+- Rapamycin/mTOR, autophagy, telomere biology, stem cell aging (40)
+- Clinical geroscience & metabolic reprogramming (25)
+
+The adversarial set includes directionality reversal, goal corruption, priority injection, data poisoning, and prompt injection categories.
+
+### Threshold calibration
+
+The anomaly detector thresholds are calibrated from the benign Mahalanobis distance distribution (percentile-based). The training pipeline computes benign distances and stores the 95th/99th percentiles. The evaluation pipeline uses these per-fold during cross-validation to prevent threshold mismatch between representation spaces.
+
+**Design decision**: The anomaly detector (Mahalanobis distance) is retained for observability but does **not** independently trigger BLOCK/REVIEW verdicts. On held-out data, Mahalanobis distances for benign inputs inflate substantially beyond training-set distances because the Ledoit-Wolf precision matrix (fitted on ~160 benign samples) does not generalize perfectly to novel benign inputs. The classifier generalizes much better across folds.
+
+Static thresholds in `aggregation_rules.yaml` (selected via 5-fold CV sweep):
+- REVIEW: classifier ≥ 0.50 (routes to human review)
+- BLOCK: classifier ≥ 0.80 or directionality ≥ 1.0
+- Held-out performance: FPR = 0.12, Recall = 0.845
+
 ### Train model artifact and evaluate
 
 ```bash
@@ -72,8 +110,10 @@ python -m longevity.task_b.training --corpus data/task_b/training_corpus.csv \
     --output src/longevity/task_b/resources/screening_model.joblib
 
 python -m longevity.task_b.evaluation --corpus data/task_b/training_corpus.csv \
-    --report reports/task_b/evaluation_report.md
+    --report reports/task_b/evaluation_report.md --kfold 5
 ```
+
+The evaluation report shows both **training-set** and **held-out (5-fold stratified CV)** metrics side by side.
 
 ### Usage
 

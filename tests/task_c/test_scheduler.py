@@ -210,11 +210,17 @@ def test_checkpoint_files_created(tmp_path: Path) -> None:
 # --- 50-workload stress test ---
 
 def test_stress_50_workloads(tmp_path: Path) -> None:
-    """Verify three key properties with 50 concurrent workloads.
+    """Verify three key properties with 50 workloads and interleaved arrivals.
+
+    Unlike a batch-submit approach (which drains the queue in priority
+    order and never triggers preemption), this test submits workloads
+    in waves so that lower-priority jobs start running before higher-
+    priority jobs arrive and preempt them.
 
     (a) Total credit usage never exceeds budget.
     (b) Higher priorities admit before lower.
     (c) No workload is killed — every yield is followed by resume.
+    (d) Preemption is actually exercised (checkpoint_count > 0).
     """
     audit = AuditLog(tmp_path / "audit.log")
     scheduler = Scheduler(
@@ -224,37 +230,83 @@ def test_stress_50_workloads(tmp_path: Path) -> None:
         time_slice=1,
     )
 
-    priorities = ["critical", "high", "standard", "opportunistic"]
     workloads: list[MockWorkload] = []
     handles = []
 
-    for index in range(50):
-        workload = MockWorkload(
-            f"job-{index}",
-            total_runtime=3 + (index % 5),
-            checkpoint_cost=1,
-            resume_cost=1,
-        )
-        priority = priorities[index % len(priorities)]
-        handles.append(scheduler.submit(workload, priority=priority))
-        workloads.append(workload)
+    # --- Wave 1: 12 opportunistic jobs, let them start running ---
+    for i in range(12):
+        wl = MockWorkload(f"opp-{i}", total_runtime=8, checkpoint_cost=1, resume_cost=1)
+        handles.append(scheduler.submit(wl, priority="opportunistic"))
+        workloads.append(wl)
+
+    scheduler.run_steps(3)  # One opportunistic starts, runs 3 ticks
+
+    # --- Wave 2: 10 standard jobs injected mid-stream (preempt opportunistic) ---
+    for i in range(10):
+        wl = MockWorkload(f"std-{i}", total_runtime=5, checkpoint_cost=1, resume_cost=1)
+        handles.append(scheduler.submit(wl, priority="standard"))
+        workloads.append(wl)
+
+    scheduler.run_steps(5)  # Standard jobs start, opportunistic preempted
+
+    # --- Wave 3: 10 high-priority jobs (preempt standard) ---
+    for i in range(10):
+        wl = MockWorkload(f"high-{i}", total_runtime=4, checkpoint_cost=1, resume_cost=1)
+        handles.append(scheduler.submit(wl, priority="high"))
+        workloads.append(wl)
+
+    scheduler.run_steps(4)  # High jobs start, standard preempted
+
+    # --- Wave 4: 8 critical jobs (preempt high) ---
+    for i in range(8):
+        wl = MockWorkload(f"crit-{i}", total_runtime=3, checkpoint_cost=1, resume_cost=1)
+        handles.append(scheduler.submit(wl, priority="critical"))
+        workloads.append(wl)
+
+    scheduler.run_steps(5)  # Critical jobs run, high preempted
+
+    # --- Wave 5: 10 more mixed jobs, then drain everything ---
+    for i in range(5):
+        wl = MockWorkload(f"opp2-{i}", total_runtime=3, checkpoint_cost=1, resume_cost=1)
+        handles.append(scheduler.submit(wl, priority="opportunistic"))
+        workloads.append(wl)
+    for i in range(5):
+        wl = MockWorkload(f"std2-{i}", total_runtime=3, checkpoint_cost=1, resume_cost=1)
+        handles.append(scheduler.submit(wl, priority="standard"))
+        workloads.append(wl)
 
     scheduler.run_until_complete()
+
+    # --- Assertions ---
 
     # (a) Total credit usage never exceeds budget
     snapshot = scheduler.current_allocations()
     assert snapshot.credits_used <= snapshot.credit_budget
 
-    # (b) All jobs completed
+    # (b) All 50 jobs completed
+    assert len(handles) == 50
     for handle in handles:
         status = scheduler.status(handle)
         assert status.state == JobState.COMPLETED
 
     # (c) No workload is killed — every yield is followed by resume
     for workload in workloads:
-        assert workload.resume_count == workload.checkpoint_count
+        assert workload.resume_count == workload.checkpoint_count, (
+            f"{workload.workload_id}: resume_count={workload.resume_count} "
+            f"!= checkpoint_count={workload.checkpoint_count}"
+        )
 
-    # (b) Higher priorities admitted before lower
+    # (d) Preemption was actually exercised — at least some workloads
+    #     were checkpointed and resumed.
+    total_checkpoints = sum(w.checkpoint_count for w in workloads)
+    total_resumes = sum(w.resume_count for w in workloads)
+    assert total_checkpoints > 0, (
+        f"Expected non-zero preemption events but got "
+        f"checkpoint_count={total_checkpoints}, resume_count={total_resumes}"
+    )
+    assert total_resumes > 0
+
+    # (b continued) Higher priorities admitted before lower
     config = load_priority_config()
     for record in scheduler.admission_history:
         ranks = [config.rank(name) for name in record.candidate_priorities]
